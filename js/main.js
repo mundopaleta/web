@@ -119,6 +119,10 @@ jQuery(function ($) {
 			const container = document.querySelector(".portfolio-items");
 
 			data.forEach(item => {
+            // Comprobar si el link termina con .html
+            const isHtml = item.link.endsWith('.html');
+            const targetRel = isHtml ? '' : 'target="_blank" rel="noopener"';
+
 				const html = `
 				<li class="portfolio-item ${categoria} col-6 col-md-4 col-lg-3">
 					<div class="item-inner">
@@ -127,7 +131,8 @@ jQuery(function ($) {
 							<div class="overlay">
 								<a class="previewFolder btn btn-danger"
 								title="${item.titulo}"
-								href="${item.link}">
+								href="${item.link}"
+                               ${targetRel}>
 								<i class="icon-eye-open"></i>
 								</a>
 							</div>
