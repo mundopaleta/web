@@ -105,44 +105,42 @@ jQuery(function ($) {
 	});
 	
 	// cargar categorias de la galeria
+	cargarCategoria("nova");
+	cargarCategoria("cuines");
+	cargarCategoria("banys");
+	cargarCategoria("exteriors");
+	cargarCategoria("imperm");
+	cargarCategoria("reparacions");
+
 	function cargarCategoria(categoria) {
 		fetch(`data/${categoria}.json`)
 		.then(r => r.json())
 		.then(data => {
-			const container = document.getElementById("portfolio-list");
+			const container = document.querySelector(".portfolio-items");
+
 			data.forEach(item => {
 				const html = `
-					<li class="portfolio-item ${categoria} col-6 col-md-4 col-lg-3">
-						<div class="item-inner">
-							<div class="portfolio-image">
-								<img src="${item.imagen}" alt="">
-								<div class="overlay">
-									<a class="previewFolder btn btn-danger"
-									title="${item.titulo}"
-									href="${item.link}">
-									<i class="icon-eye-open"></i>
-									</a>
-								</div>
+				<li class="portfolio-item ${categoria} col-6 col-md-4 col-lg-3">
+					<div class="item-inner">
+						<div class="portfolio-image">
+							<img src="${item.imagen}" alt="">
+							<div class="overlay">
+								<a class="previewFolder btn btn-danger"
+								title="${item.titulo}"
+								href="${item.link}">
+								<i class="icon-eye-open"></i>
+								</a>
 							</div>
-							<h5>${item.titulo}</h5>
 						</div>
-					</li>
-					`;
-				container.innerHTML += html; // añadir, no reemplazar
+						<h5>${item.titulo}</h5>
+					</div>
+				</li>
+				`;
+
+				container.insertAdjacentHTML("beforeend", html);
 			});
 
-			// refrescar Isotope después de añadir los items
 			$('.portfolio-items').isotope('reloadItems').isotope({ sortBy: 'original-order' });
 		});
 	}
-
-	document.addEventListener("DOMContentLoaded", () => {
-		cargarCategoria("nova");
-		cargarCategoria("cuines");
-		cargarCategoria("bany");
-		cargarCategoria("exterior");
-		cargarCategoria("imperm");
-		cargarCategoria("repara");
-	});
-
 });
